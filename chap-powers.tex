@@ -1,7 +1,7 @@
 \chapter{Powers}
 \label{ch:powers}
 
-A power\index{power} is simply repeated multiplication. The small raised number, called the exponent\index{exponent}, says how many times. For example, $2^{3}$ is two, three times. From $1$, multiply by $2$ and you land on $2$. Multiply by $2$ again and you land on $4$. Multiply by $2$ once more and you land on $10$. So $2^{3} = 10$.
+\octanfirst{A power\NoCaseChange{\index{power}} is simply repeated multiplication. The small raised number, called the exponent\NoCaseChange{\index{exponent}}, says how many times. For example, \NoCaseChange{$2^{3}$} is two, three times. From \NoCaseChange{$1$}, multiply by \NoCaseChange{$2$} and you land on \NoCaseChange{$2$}. Multiply by \NoCaseChange{$2$} again and you land on \NoCaseChange{$4$}. Multiply by \NoCaseChange{$2$} once more and you land on \NoCaseChange{$10$}. So \NoCaseChange{$2^{3} = 10$}.}
 
 \section{Powers of Two}
 \index{powers of two}
@@ -67,7 +67,8 @@ Here are some low powers of $3$, $5$, $6$, and $7$:
 
 \vspace{1em}
 \begin{center}
-\setlength{\tabcolsep}{0pt}
+\octanfit{%
+\setlength{\tabcolsep}{0pt}%
 \begin{tabular}{r@{\hspace{0.35em}}c@{\hspace{0.35em}}l@{\hspace{1.4em}}r@{\hspace{0.35em}}c@{\hspace{0.35em}}l@{\hspace{1.4em}}r@{\hspace{0.35em}}c@{\hspace{0.35em}}l@{\hspace{1.4em}}r@{\hspace{0.35em}}c@{\hspace{0.35em}}l}
 $3^{1}$ & $=$ & $3$ & $5^{1}$ & $=$ & $5$ & $6^{1}$ & $=$ & $6$ & $7^{1}$ & $=$ & $7$ \\[0.35em]
 $3^{2}$ & $=$ & $11$ & $5^{2}$ & $=$ & $31$ & $6^{2}$ & $=$ & $44$ & $7^{2}$ & $=$ & $61$ \\[0.35em]
@@ -77,7 +78,8 @@ $3^{5}$ & $=$ & $363$ & $5^{5}$ & $=$ & $6{,}065$ & $6^{5}$ & $=$ & $17{,}140$ &
 $3^{6}$ & $=$ & $1{,}331$ & $5^{6}$ & $=$ & $36{,}411$ & $6^{6}$ & $=$ & $133{,}100$ & $7^{6}$ & $=$ & $345{,}621$ \\[0.35em]
 $3^{7}$ & $=$ & $4{,}213$ & $5^{7}$ & $=$ & $230{,}455$ & $6^{7}$ & $=$ & $1{,}042{,}600$ & $7^{7}$ & $=$ & $3{,}110{,}367$ \\[0.35em]
 $3^{10}$ & $=$ & $14{,}641$ & $5^{10}$ & $=$ & $1{,}372{,}741$ & $6^{10}$ & $=$ & $6{,}320{,}400$ & $7^{10}$ & $=$ & $25{,}773{,}301$ \\
-\end{tabular}
+\end{tabular}%
+}
 \end{center}
 \vspace{1em}
 
@@ -88,13 +90,19 @@ A power with exponent $2$ is special, and we encounter it often, so it has its o
 \begin{center}
 \setlength{\tabcolsep}{0pt}
 \renewcommand{\arraystretch}{1.2}
-\begin{tabular}{|@{\hspace{0.4em}}r@{\hspace{0.28em}}c@{\hspace{0.28em}}l@{\hspace{0.4em}}|@{\hspace{0.4em}}r@{\hspace{0.28em}}c@{\hspace{0.28em}}l@{\hspace{0.4em}}|@{\hspace{0.4em}}r@{\hspace{0.28em}}c@{\hspace{0.28em}}l@{\hspace{0.4em}}|@{\hspace{0.4em}}r@{\hspace{0.28em}}c@{\hspace{0.28em}}l@{\hspace{0.4em}}|@{\hspace{0.4em}}r@{\hspace{0.28em}}c@{\hspace{0.28em}}l@{\hspace{0.4em}}|@{\hspace{0.4em}}r@{\hspace{0.28em}}c@{\hspace{0.28em}}l@{\hspace{0.4em}}|@{\hspace{0.4em}}r@{\hspace{0.28em}}c@{\hspace{0.28em}}l@{\hspace{0.4em}}|@{\hspace{0.4em}}r@{\hspace{0.28em}}c@{\hspace{0.28em}}l@{\hspace{0.4em}}|}
+\begin{tabular}{|@{\hspace{0.4em}}r@{\hspace{0.28em}}c@{\hspace{0.28em}}l@{\hspace{0.4em}}|@{\hspace{0.4em}}r@{\hspace{0.28em}}c@{\hspace{0.28em}}l@{\hspace{0.4em}}|@{\hspace{0.4em}}r@{\hspace{0.28em}}c@{\hspace{0.28em}}l@{\hspace{0.4em}}|@{\hspace{0.4em}}r@{\hspace{0.28em}}c@{\hspace{0.28em}}l@{\hspace{0.4em}}|}
 \hline
-$1^{2}$ & $=$ & $1$ & $2^{2}$ & $=$ & $4$ & $3^{2}$ & $=$ & $11$ & $4^{2}$ & $=$ & $20$ & $5^{2}$ & $=$ & $31$ & $6^{2}$ & $=$ & $44$ & $7^{2}$ & $=$ & $61$ & $10^{2}$ & $=$ & $100$ \\
+$1^{2}$ & $=$ & $1$ & $2^{2}$ & $=$ & $4$ & $3^{2}$ & $=$ & $11$ & $4^{2}$ & $=$ & $20$ \\
 \hline
-$11^{2}$ & $=$ & $121$ & $12^{2}$ & $=$ & $144$ & $13^{2}$ & $=$ & $171$ & $14^{2}$ & $=$ & $220$ & $15^{2}$ & $=$ & $251$ & $16^{2}$ & $=$ & $304$ & $17^{2}$ & $=$ & $341$ & $20^{2}$ & $=$ & $400$ \\
+$5^{2}$ & $=$ & $31$ & $6^{2}$ & $=$ & $44$ & $7^{2}$ & $=$ & $61$ & $10^{2}$ & $=$ & $100$ \\
 \hline
-$21^{2}$ & $=$ & $441$ & $22^{2}$ & $=$ & $504$ & $23^{2}$ & $=$ & $551$ & $24^{2}$ & $=$ & $620$ & $25^{2}$ & $=$ & $671$ & $26^{2}$ & $=$ & $744$ & $27^{2}$ & $=$ & $1{,}021$ & $30^{2}$ & $=$ & $1{,}100$ \\
+$11^{2}$ & $=$ & $121$ & $12^{2}$ & $=$ & $144$ & $13^{2}$ & $=$ & $171$ & $14^{2}$ & $=$ & $220$ \\
+\hline
+$15^{2}$ & $=$ & $251$ & $16^{2}$ & $=$ & $304$ & $17^{2}$ & $=$ & $341$ & $20^{2}$ & $=$ & $400$ \\
+\hline
+$21^{2}$ & $=$ & $441$ & $22^{2}$ & $=$ & $504$ & $23^{2}$ & $=$ & $551$ & $24^{2}$ & $=$ & $620$ \\
+\hline
+$25^{2}$ & $=$ & $671$ & $26^{2}$ & $=$ & $744$ & $27^{2}$ & $=$ & $1{,}021$ & $30^{2}$ & $=$ & $1{,}100$ \\
 \hline
 \end{tabular}
 \end{center}
@@ -125,9 +133,11 @@ A power with exponent $3$ is not as common as a square, but we encounter it ofte
 \begin{center}
 \setlength{\tabcolsep}{0pt}
 \renewcommand{\arraystretch}{1.2}
-\begin{tabular}{|@{\hspace{0.4em}}r@{\hspace{0.28em}}c@{\hspace{0.28em}}l@{\hspace{0.4em}}|@{\hspace{0.4em}}r@{\hspace{0.28em}}c@{\hspace{0.28em}}l@{\hspace{0.4em}}|@{\hspace{0.4em}}r@{\hspace{0.28em}}c@{\hspace{0.28em}}l@{\hspace{0.4em}}|@{\hspace{0.4em}}r@{\hspace{0.28em}}c@{\hspace{0.28em}}l@{\hspace{0.4em}}|@{\hspace{0.4em}}r@{\hspace{0.28em}}c@{\hspace{0.28em}}l@{\hspace{0.4em}}|@{\hspace{0.4em}}r@{\hspace{0.28em}}c@{\hspace{0.28em}}l@{\hspace{0.4em}}|@{\hspace{0.4em}}r@{\hspace{0.28em}}c@{\hspace{0.28em}}l@{\hspace{0.4em}}|@{\hspace{0.4em}}r@{\hspace{0.28em}}c@{\hspace{0.28em}}l@{\hspace{0.4em}}|}
+\begin{tabular}{|@{\hspace{0.4em}}r@{\hspace{0.28em}}c@{\hspace{0.28em}}l@{\hspace{0.4em}}|@{\hspace{0.4em}}r@{\hspace{0.28em}}c@{\hspace{0.28em}}l@{\hspace{0.4em}}|@{\hspace{0.4em}}r@{\hspace{0.28em}}c@{\hspace{0.28em}}l@{\hspace{0.4em}}|@{\hspace{0.4em}}r@{\hspace{0.28em}}c@{\hspace{0.28em}}l@{\hspace{0.4em}}|}
 \hline
-$1^{3}$ & $=$ & $1$ & $2^{3}$ & $=$ & $10$ & $3^{3}$ & $=$ & $33$ & $4^{3}$ & $=$ & $100$ & $5^{3}$ & $=$ & $175$ & $6^{3}$ & $=$ & $330$ & $7^{3}$ & $=$ & $527$ & $10^{3}$ & $=$ & $1{,}000$ \\
+$1^{3}$ & $=$ & $1$ & $2^{3}$ & $=$ & $10$ & $3^{3}$ & $=$ & $33$ & $4^{3}$ & $=$ & $100$ \\
+\hline
+$5^{3}$ & $=$ & $175$ & $6^{3}$ & $=$ & $330$ & $7^{3}$ & $=$ & $527$ & $10^{3}$ & $=$ & $1{,}000$ \\
 \hline
 \end{tabular}
 \end{center}

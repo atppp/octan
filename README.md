@@ -5,10 +5,13 @@
 Build the book locally:
 
 ```bash
-make pdf   # → build/octan.pdf
+make         # → letter + 6×9 trade
+make pdf     # → build/octan.pdf       (letter)
+make trade   # → build/octan-trade.pdf (6×9)
 ```
 
-On each push to `main`, GitHub Actions builds the PDF and publishes the newest version to GitHub Pages:
+On each push to `main`, GitHub Actions builds both PDFs and publishes them to GitHub Pages:
 
 - Site: https://atppp.github.io/octan/
-- PDF: https://atppp.github.io/octan/octan.pdf
+- Letter PDF: https://atppp.github.io/octan/octan.pdf
+- Trade PDF (6×9): https://atppp.github.io/octan/octan-trade.pdf

@@ -20,16 +20,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
-      - name: Compile PDF
+      - name: Compile PDFs
         uses: xu-cheng/texlive-action/full@v1
         with:
-          run: make pdf
+          run: make
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v7
         with:
           name: octan-pdf
-          path: build/octan.pdf
+          path: |
+            build/octan.pdf
+            build/octan-trade.pdf
           if-no-files-found: error
 
       - name: Prepare GitHub Pages site
@@ -37,6 +39,7 @@ jobs:
         run: |
           mkdir -p _site
           cp build/octan.pdf _site/octan.pdf
+          cp build/octan-trade.pdf _site/octan-trade.pdf
           cat > _site/index.html <<'EOF'
           <!DOCTYPE html>
           <html lang="en">
@@ -52,7 +55,8 @@ jobs:
           <body>
             <h1>Octan</h1>
             <p><i>an intro to an octal world</i></p>
-            <p><a href="octan.pdf">Download the PDF</a></p>
+            <p><a href="octan.pdf">Download letter PDF</a></p>
+            <p><a href="octan-trade.pdf">Download 6&times;9 trade PDF</a></p>
           </body>
           </html>
           EOF

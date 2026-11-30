@@ -1,10 +1,34 @@
 % Octan — an intro to an octal world.
-\documentclass[11pt,oneside]{book}
-
-\usepackage[
-  letterpaper,
-  margin=2cm,
-]{geometry}
+% Format: letter (default) or trade (6in x 9in). Override with
+%   pdflatex '\providecommand{\octanformat}{trade}\input{octan.tex}'
+\providecommand{\octanformat}{letter}
+\newif\ifoctantrade
+\makeatletter
+\def\octan@trade{trade}
+\ifx\octanformat\octan@trade
+  \octantradetrue
+  \documentclass[11pt,twoside]{book}
+\else
+  \documentclass[11pt,oneside]{book}
+\fi
+\ifx\octanformat\octan@trade
+  \usepackage[paperwidth=6in,paperheight=9in,margin=0.75in,headheight=14pt]{geometry}
+\else
+  \usepackage[letterpaper,margin=2cm]{geometry}
+\fi
+\makeatother
+% Long repeating decimals: wrap the overline on trade; keep one line on letter.
+% \octanrepdec{prefix}{first half}{second half}
+\newcommand{\octanrepdec}[3]{%
+  \ifoctantrade
+    \begin{tabular}[t]{@{}l@{}}
+      $#1\overline{#2}$\\[-0.15em]
+      $\phantom{#1}\overline{#3}$%
+    \end{tabular}%
+  \else
+    $#1\overline{#2#3}$%
+  \fi
+}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -14,6 +38,24 @@
 \usepackage[hidelinks,hyperfootnotes=false,pdfpagemode=UseNone,bookmarks=false,
   pdftitle={Octan: an intro to an octal world},
   pdfauthor={Xinan Wu, Olivia Wu}]{hyperref}
+% Trade running heads: book title on verso (left), chapter on recto (right).
+\makeatletter
+\ifx\octanformat\octan@trade
+  \usepackage{fancyhdr}
+  \pagestyle{fancy}
+  \fancyhf{}
+  \fancyhead[LE]{\itshape Octan}
+  \fancyhead[RO]{\itshape\nouppercase{\leftmark}}
+  \fancyfoot[LE,RO]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+  \fancypagestyle{plain}{%
+    \fancyhf{}%
+    \fancyfoot[LE,RO]{\thepage}%
+    \renewcommand{\headrulewidth}{0pt}%
+  }
+\fi
+\makeatother
 \usepackage{graphicx}
 \usepackage{setspace}
 \usepackage{float}
@@ -23,11 +65,104 @@
 \usepackage{longtable}
 \usepackage{colortbl}
 \usepackage{tikz}
+\usetikzlibrary{calc}
 \usepackage[bigger]{musicography}
 \definecolor{octanrepeat}{gray}{0.90}
 \definecolor{octanrepeattext}{gray}{0.82}
+\definecolor{octanold}{gray}{0.45}
+\definecolor{octannew}{gray}{0.0}
+\definecolor{octanband}{gray}{0.88}
+\newcommand{\octanhl}[1]{{\bfseries\boldmath #1}}
+% Shrink a figure only when it exceeds \textwidth (letter stays natural size).
+\newcommand{\octanfit}[1]{%
+  \sbox0{#1}%
+  \ifdim\wd0>\textwidth
+    \resizebox{\textwidth}{!}{\usebox0}%
+  \else
+    \usebox0%
+  \fi
+}
 \usepackage{CJKutf8}
 \newcommand{\zh}[1]{\mbox{\begin{CJK}{UTF8}{gbsn}#1\end{CJK}}}
+
+% First line of chapter body in uppercase (trade); letter leaves the text alone.
+% Usage: wrap enough opening prose that a line will fill: \octanfirst{...}
+% Zero parindent for the opening paragraph: magaz's trial boxes can swallow \noindent.
+\usepackage{textcase}
+\newlength{\octanparindent}
+\ifoctantrade
+  \usepackage{magaz}
+  \renewcommand{\FirstLineFont}{\MakeTextUppercase}
+  \newcommand{\octanfirst}[1]{%
+    \setlength{\octanparindent}{\parindent}%
+    \setlength{\parindent}{0pt}%
+    \FirstLine{#1}%
+    \setlength{\parindent}{\octanparindent}%
+  }
+\else
+  \newcommand{\octanfirst}[1]{#1}
+\fi
+
+% Trade only: numbered chapters open on their own page with a flat-top octagon
+% badge (no ``Chapter N'' label); body starts on the following page.
+\makeatletter
+\ifx\octanformat\octan@trade
+  \usepackage{titlesec}
+  \newcommand{\octanchapterbadge}[1]{%
+    \begin{tikzpicture}
+      % Flat-top octagon: sides taper toward the vertices (thick in the middle).
+      \def\octanR{1.7cm}
+      \def\octanhalft{0.55pt}% half-thickness at mid-edge
+      \foreach \a/\b in {
+          22.5/67.5, 67.5/112.5, 112.5/157.5, 157.5/202.5,
+          202.5/247.5, 247.5/292.5, 292.5/337.5, 337.5/382.5} {
+        \coordinate (A) at (\a:\octanR);
+        \coordinate (B) at (\b:\octanR);
+        \coordinate (M) at ($(A)!0.5!(B)$);
+        \coordinate (P) at ($(M)!\octanhalft!90:(B)$);
+        \coordinate (Q) at ($(M)!\octanhalft!-90:(B)$);
+        \fill[black] (A) -- (P) -- (B) -- (Q) -- cycle;
+      }
+      \node[font=\fontsize{28}{32}\selectfont\bfseries] at (0,0) {#1};
+    \end{tikzpicture}%
+  }
+  \titleformat{\chapter}[display]
+    {\normalfont\vfill\filcenter}
+    {\octanchapterbadge{\thechapter}}
+    {1.4em}
+    {\LARGE\bfseries}
+    [% Body page after the opener: ~1/5 type-page sink (vspace* survives top-of-page).
+     % Same-page chapter heads often drop ~1/4–1/3; after a display leaf, ~1/5–1/4 is typical.
+     \vfill\thispagestyle{empty}\clearpage\vspace*{0.20\textheight}]
+  \titlespacing*{\chapter}{0pt}{0pt}{0pt}
+  \titleformat{name=\chapter,numberless}[display]
+    {\normalfont\filcenter}
+    {}
+    {0pt}
+    {\Huge\bfseries}
+  \titlespacing*{name=\chapter,numberless}{0pt}{40pt}{30pt}
+  % Compact italic TOC entries (trade only) so Contents fits on one page.
+  % Side margins keep titles and page numbers closer.
+  \renewcommand*\l@chapter[2]{%
+    \ifnum \c@tocdepth >\m@ne
+      \addpenalty{-\@highpenalty}%
+      \vskip 0.35em \@plus\p@
+      \setlength\@tempdima{2.5em}%
+      \begingroup
+        \parindent \z@
+        \leftskip 0.20\textwidth
+        \rightskip \dimexpr 0.20\textwidth + \@pnumwidth \relax
+        \parfillskip -\@pnumwidth
+        \leavevmode \normalsize\itshape
+        \advance\leftskip\@tempdima
+        \hskip -\@tempdima
+        #1\nobreak\hfil \nobreak\hb@xt@\@pnumwidth{\hss #2}%
+        \par
+        \penalty\@highpenalty
+      \endgroup
+    \fi}
+\fi
+\makeatother
 
 % Print arabic counters in base 8, and roman counters with the book's octal Roman
 % numerals (V = 4, X = 10, ...). Chapter numbers reach two octal digits, so the
@@ -66,17 +201,45 @@
 \makeatother
 
 \title{Octan\\[0.55em]\large\normalfont\textit{an intro to an octal world}}
-\author{Xinan Wu\\[0.7em]
-  {\small\scshape and}\\[0.7em]
-  Olivia Wu}
+\ifoctantrade
+  \author{%
+    \octanchapterbadge{}\\[1.4em]
+    Xinan Wu\\[0.7em]
+    {\small\scshape and}\\[0.7em]
+    Olivia Wu}
+\else
+  \author{Xinan Wu\\[0.7em]
+    {\small\scshape and}\\[0.7em]
+    Olivia Wu}
+\fi
 \date{}
+
+% Trade half-title leaf: title alone, then a blank verso.
+\newcommand{\octanhalftitle}{%
+  \thispagestyle{empty}%
+  \vspace*{0.32\textheight}%
+  \begin{center}
+    {\Huge\bfseries Octan}\\[0.65em]
+    {\large\itshape an intro to an octal world}
+  \end{center}
+  \clearpage
+  \thispagestyle{empty}%
+  \null
+  \clearpage
+}
 
 \begin{document}
 
 \frontmatter
+\ifoctantrade
+  % Half-title before the full title page.
+  \octanhalftitle
+\fi
 \maketitle
 % oneside titlepage resets the page counter, so the next front-matter page would also be i.
-\setcounter{page}{2}
+\ifoctantrade\else
+  \setcounter{page}{2}
+\fi
 \setcounter{tocdepth}{0}
 \onehalfspacing
 \hypersetup{pageanchor=true}
@@ -121,9 +284,31 @@ the same name to different things.
 
 We thank AI agents for generating the boring stuff in this book. The interesting mistakes are our own.
 
-\tableofcontents
+\ifoctantrade
+  \begingroup
+  % Lighter Contents heading only; other unnumbered chapters keep the usual style.
+  \titleformat{name=\chapter,numberless}[display]
+    {\normalfont\filcenter}
+    {}
+    {0pt}
+    {\Large\itshape}
+  \titlespacing*{name=\chapter,numberless}{0pt}{24pt}{18pt}
+  \tableofcontents
+  \endgroup
+\else
+  \tableofcontents
+\fi
 
-\mainmatter
+\ifoctantrade
+  % Second half-title: formal pause before the main text.
+  \cleardoublepage
+  \octanhalftitle
+  % Already on a recto after the blank verso; start arabic without another cleardoublepage.
+  \makeatletter\@mainmattertrue\makeatother
+  \pagenumbering{arabic}
+\else
+  \mainmatter
+\fi
 
 \input{chap-numbers}
 \input{chap-add-sub}
@@ -139,13 +324,27 @@ We thank AI agents for generating the boring stuff in this book. The interesting
 \backmatter
 \input{chap-epilogue}
 
-\chapter{About the Authors}
-\label{ch:authors}
+\printindex
 
-Xinan Wu holds a Ph.D.\ in Physics and enjoys teaching math to his daughter far more than is reasonable. He remains mildly convinced that eight fingers would have fixed early arithmetic, and permanently unconvinced that anyone needed a ninth or tenth digit.
+\cleardoublepage
+\ifoctantrade
+  \newgeometry{margin=1.45in,headheight=14pt}
+\else
+  \newgeometry{margin=3.6cm}
+\fi
+\thispagestyle{empty}
+\markboth{}{}
+\phantomsection
+\addcontentsline{toc}{chapter}{A Note About the Authors}
+\label{ch:authors}
+\vspace*{0.10\textheight}
+\begin{center}
+{\normalsize\itshape A Note About the Authors}
+\end{center}
+\vspace{1.2em}
+
+Xinan Wu earned a Ph.D.\ in Physics and enjoys teaching math to his daughter far more than is reasonable. He remains mildly convinced that eight fingers would have fixed early arithmetic, and permanently unconvinced that anyone needed a ninth or tenth digit.
 
 Olivia Wu is studying prealgebra and early algebra, and is fascinated by the base-8 world. She still catches herself writing ``ten'' when she means eight, and she has strong opinions about whether $91$ or $31$ is the more annoying composite.
-
-\printindex
 
 \end{document}

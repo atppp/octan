@@ -1,10 +1,8 @@
 \chapter{Number Theory}
 \label{ch:primes}
 
-\definecolor{octanold}{gray}{0.42}
-\definecolor{octannew}{rgb}{0.72,0.15,0.13}
-\newcommand{\so}[1]{\textcolor{octanold}{$\cancel{#1}$}}
-\newcommand{\sn}[1]{\textcolor{octannew}{$\cancel{#1}$}}
+\newcommand{\so}[1]{\cellcolor{octanrepeat}\textcolor{octanrepeattext}{$\cancel{#1}$}}
+\newcommand{\sn}[1]{$\cancel{#1}$}
 \newcommand{\sievec}[1]{%
   \tikz[baseline=(n.base)]{%
     \node[circle,draw,inner sep=0.5pt,minimum size=1.28em,line width=0.45pt] (n) {$#1$};%
@@ -21,11 +19,11 @@
   \end{center}
 }
 
-A prime\index{prime} is a number greater than $1$ that cannot be written as a product of two smaller numbers. $2$, $3$, $5$, and $7$ are prime. $4$ is $2 \times 2$, and $6$ is $2 \times 3$, so neither is prime. It turns out that primes are considered the ``atoms'' of numbers, and they are ultimately the smallest unit we use to split large numbers into even parts.
+\octanfirst{A prime\NoCaseChange{\index{prime}} is a number greater than \NoCaseChange{$1$} that cannot be written as a product of two smaller numbers. \NoCaseChange{$2$}, \NoCaseChange{$3$}, \NoCaseChange{$5$}, and \NoCaseChange{$7$} are prime. \NoCaseChange{$4$} is \NoCaseChange{$2 \times 2$}, and \NoCaseChange{$6$} is \NoCaseChange{$2 \times 3$}, so neither is prime. It turns out that primes are considered the ``atoms'' of numbers, and they are ultimately the smallest unit we use to split large numbers into even parts.}
 
 \section{Primes below $100$}
 
-To find the primes below $100$, we can start with the hundreds table and cross out all the multiples. This method is called the sieve of Eratosthenes\index{sieve of Eratosthenes}. First, let's cross out $1$ and all the even numbers. The numbers just crossed out are shown in red. At this point, you can circle $2$ as the first prime number.
+To find the primes below $100$, we can start with the hundreds table and cross out all the multiples. This method is called the sieve of Eratosthenes\index{sieve of Eratosthenes}. First, let's cross out $1$ and all the even numbers. The numbers just crossed out are shown in black; earlier strikes are grayed out. At this point, you can circle $2$ as the first prime number.
 
 \sieve{%
 \sn{1} & \sievec{2} & $3$ & \sn{4} & $5$ & \sn{6} & $7$ & \sn{10} \\
@@ -46,7 +44,7 @@ $71$ & \sn{72} & $73$ & \sn{74} & $75$ & \sn{76} & $77$ & \sn{100} \\
 \hline
 }
 
-Now cross out the multiples of $3$, and circle $3$. The numbers just crossed out are shown in red again.
+Now cross out the multiples of $3$, and circle $3$. The numbers just crossed out are shown in black again.
 
 \sieve{%
 \so{1} & \sievec{2} & \sievec{3} & \so{4} & $5$ & \so{6} & $7$ & \so{10} \\
