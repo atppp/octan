@@ -1,13 +1,13 @@
 \chapter{Advanced Operations}
 \label{ch:advanced}
 
-\octanfirst{Once powers are in place, harder operations come into view. This chapter starts with the two reverses of a power, then looks at a digit law and at factorials.}
+\octanfirst{Let's take a look at some more advanced mathematical concepts.}
 
 \section{Logarithms}
 
 Although addition and multiplication are commutative, a power is not. Here's an example. $2 + 3 = 3 + 2$, and $2 \times 3 = 3 \times 2$, but $2^{3} = 10$ while $3^{2} = 11$.
 
-As a result, addition and multiplication only need one reverse operation, namely subtraction and division. A power needs two distinct reverse operations.
+As a result, addition and multiplication each need only one reverse operation---subtraction and division, respectively. A power needs two distinct reverse operations.
 
 One of them is the root\index{root}, which gives back the base. Here are some examples:
 \begin{center}
@@ -66,7 +66,7 @@ The sheet below is log-scale graph paper. The cycle starts over at every power o
   \ifoctantrade\else
     \fill[octanband] (2,0) rectangle ({2+\third},1.7);
   \fi
-  \foreach \base/\lo/\hi in {0.125/6/7, 1/1/7, 8/1/7, 64/1/1} {
+  \foreach \base/\lo/\hi in {0.125/4/7, 1/1/7, 8/1/7, 64/1/1} {
     \foreach \a in {\lo,...,\hi} {
       \foreach \k in {1,...,7} {
         \pgfmathsetmacro{\v}{\base*(\a+\k/8)}

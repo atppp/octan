@@ -3,18 +3,22 @@
 
 Most of us learn to count before we notice that counting has a base\index{base}. It is no accident that we chose base-$10$\index{base-10}. Most of us have ten fingers.
 
-Biologically, there is no particular advantage to five fingers on a hand rather than four, or six, or even three. A horse stands on one toe. A cow or a deer stands on two. A rhinoceros has three. A pig has four on each foot. Sloths go further: some species have two fingers on each hand, and some have three. Most evolutionary biologists think five fingers per hand is almost certainly an accident, not an evolutionary necessity.
+Biologically, there is no particular advantage to five fingers on a hand rather than four, or six, or even three. A frog typically has four fingers on each hand. Some sloths have two, and some have three. Most evolutionary biologists think five fingers per hand is almost certainly an accident, not an evolutionary necessity.
 
 Nevertheless, base-10 counting, and the arithmetic that comes with it, is how we built our early intuition for mathematics, and it stays with us throughout life. Most of us no longer count fingers to figure out that $6 + 7 = 13$. It simply comes to us naturally. This instinct is important for everyday life.
 
-I learned other bases probably in my preteen years and I found them fascinating. However, most of these studies, or so-called arithmetic rules, treat other bases as non-native systems, and focus on how to convert to or from those systems back into our familiar base-10 decimal system. For example, if you ask an AI agent how to compute the square of $276$ in octal (base-8), most of them would come back with an answer like the following:
+\smallskip
+I learned other bases probably in my preteen years and I found them fascinating. However, most of these studies, or so-called arithmetic rules, treat other bases as non-native systems, and focus on how to convert to or from those systems back into our familiar base-10 decimal system. For example, the usual way to square $276$ in octal (base-8) goes like this:
 
-\vspace{1em}
-\noindent
-\begingroup
-\setlength{\fboxsep}{8pt}
-\fbox{%
-\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule-3pt\relax}
+\begin{list}{}{%
+  \setlength{\leftmargin}{4.5em}%
+  \setlength{\rightmargin}{4.5em}%
+  \setlength{\parsep}{0pt}%
+  \setlength{\itemsep}{0pt}%
+  \setlength{\topsep}{0.75em}%
+  \setlength{\partopsep}{0pt}%
+}
+\item\relax
 First, convert it to a decimal number,
 \[
   276_{8} = 190_{10}.
@@ -27,25 +31,24 @@ Finally, convert the result back to octal,
 \[
   36{,}100_{10} = 106{,}404_{8}.
 \]
-\end{minipage}}
-\endgroup
-\par\vspace{1em}
+\end{list}
 
-There is nothing wrong with this approach, but I realized much later in life that this is not true arithmetic in another base. It is simply for representation. Computer binary representation, and the gates and circuitry associated with it, might be the only practical system that implements such a non-base-10 system natively. No one, at least no human, truly lives in a world that is not base-10.
+There is nothing wrong with this approach, but I realized much later that this is not true arithmetic in another base. It is simply for representation. Computer binary representation, and the gates and circuitry associated with it, might be the only practical system that implements such a non-base-10 system natively. Nowadays no one, at least no human, truly lives in a world that is not base-10.
 
-I then wondered what would have happened if evolution had happened to give us a different number of fingers. How would our mathematical intuition change? The truth is, it probably would not change much after algebra. Once things are abstracted, almost all of the rules stay the same. For example, the quadratic equation $ax^{2} + bx + c = 0$ has the roots
+I then wondered what would have happened if we had natively adopted a different base for our numeric representations. How would our mathematical intuition change? The truth is, it probably would not change much after algebra. Once things are abstracted, almost all of the rules stay the same. For example, the quadratic equation $ax^{2} + bx + c = 0$ has the roots
 \[
   x = \dfrac{-b \pm \sqrt{b^{2} - 4ac}}{2a}.
 \]
 In a base-5 or higher system, nothing changes. In a base-4 system, the only thing you need to change is that coefficient $4$, which becomes $10_{4}$.
 
-I studied mathematical intuition in a few different systems, and I found base-8 to be the most fun, and not too annoying. If the base is too small, say, base-4, a relatively trivial arithmetic problem might deal with pretty long numbers. That is annoying, and it is not good for early intuition. You might think a base-12 or base-16 system has the advantage of using shorter numbers to represent big concepts. That is true, but I found the basic arithmetic difficult to learn.
+I studied mathematical intuition in a few different systems. If the base is too small, say, base-4, a relatively trivial arithmetic problem might deal with pretty long numbers. That is annoying, and it is not good for early intuition. You might think a base-12 or base-16 system has the advantage of using shorter numbers to represent big concepts. That is true, but I found the basic arithmetic difficult to learn.
 
-We all learned the $9 \times 9$ multiplication table pretty early. We obviously do not have to memorize all $81$ combinations in that table. First, $1$ times any number is trivial. Then, if you have memorized $3 \times 6$, you do not have to memorize $6 \times 3$. Typically, kids only need to memorize $36$ combinations there, or even fewer if doubling or multiplying by $5$ feels intuitive on its own. In a base-12 multiplication table, by comparison, one has to memorize $55$ combinations. That is more than a $50\%$ increase in memory for a merely two-point increase in the base. Do you expect an eight-year-old to memorize $55$ multiplication combinations fluently? Now imagine learning early arithmetic in a base-16 system. It will be a disaster.
+We all learned the $9 \times 9$ multiplication table pretty early. Most of us do not memorize all $81$ combinations in that table. First, $1$ times any number is trivial. Then, if you have memorized $3 \times 6$, you do not have to memorize $6 \times 3$. Typically, kids only need to memorize $36$ non-trivial combinations, or even fewer if doubling or multiplying by $5$ feels intuitive on its own. In a base-12 multiplication table, by comparison, one has to memorize $55$ combinations. That is more than a $50\%$ increase in memory for a merely two-point increase in the base. Do you expect an eight-year-old to memorize $55$ multiplication combinations fluently? Now imagine learning early arithmetic in a base-16 system---it would be a disaster.\footnote{Other bases have been used. The ancient Mesopotamians counted in base-60, which still shows up in our hours and degrees. Some peoples used base-12---for example the Chepang of Nepal, and communities in Nigeria's Middle Belt. The Yuki of northern California counted in base-8, by the spaces between the fingers. Base-10 still won out for modern arithmetic, probably because it strikes a better balance for early intuition.}
 
-Other bases have been used too. The ancient Mesopotamians counted in base-60, which still shows up in our hours and degrees. Some peoples used base-12---for example the Chepang of Nepal, and communities in Nigeria's Middle Belt. The Yuki of northern California counted in base-8, by the spaces between the fingers. Base-10 still won out for everyday arithmetic, probably because it strikes a better balance for early intuition.
+\smallskip
+Balancing between a base that is too small and one that is too big, I found base-8 to be the most fun, and not too annoying. One day I started telling my daughter, Olivia, what a base-8 world would look like. We worked out its multiplication table and the decimal-point form of some simple fractions, and found it amusing---a bit of the joy of learning arithmetic for the first time. I figured I could write a short \LaTeX\ article to show her how to type math formulas properly on a computer. A few paragraphs later (parts of which survive in this preface), she found it interesting enough that we decided to expand. She helped plan the chapters the way she had studied arithmetic and prealgebra, proofread a good deal of what I wrote, and eventually even directed an AI agent to write some parts of the book for her.
 
-What would have happened if evolution had given us eight fingers, and so we had adopted a base-$8$\index{base-8} number system? What would have happened if we had built all of our early mathematical intuition on that? This book is just about that. Later chapters will not contain base-10 numbers or base-10 arithmetic at all. We might refer to how a concept or a rule works in base-10, but we will not write any base-10 numbers.\footnote{To convert a base-10 number to base-8, divide by $8$ and keep the remainder, then repeat on the quotient until the quotient is zero. The remainders, read from last to first, are the base-8 digits. For $156_{10}$,
+What grew out of that short article is this book. What would have happened if evolution had given us eight fingers, and so we had natively adopted a base-$8$\index{base-8} number system? What would have happened if we had built all of our early mathematical intuition on that? This book is just about that. Main chapters will not contain any base-10 numbers or base-10 arithmetic at all. We might refer to how a concept or a rule works in base-10, but we will not write any base-10 numbers.\footnote{To convert a base-10 number to base-8, divide by $8$ and keep the remainder, then repeat on the quotient until the quotient is zero. The remainders, read from last to first, are the base-8 digits. For $156_{10}$,
 \begin{align*}
   156 \div 8 &= 19 \text{ remainder } 4, \\
   19 \div 8 &= 2 \text{ remainder } 3, \\
@@ -56,11 +59,13 @@ so $156_{10} = 234_{8}$. To convert back, multiply each base-8 digit by the matc
   234_{8} = 2 \times 8^{2} + 3 \times 8 + 4 = 156_{10}.
 \]}
 
+Resist the urge to convert. When you see $10$, read it as one more than seven. Even the page and chapter numbers, and other sequences, are in base-8. Try some sums by hand, and the exercises at the end. If you find yourself slow, good: you may remember what arithmetic felt like the first time.
+
 Now let's pretend we all have eight fingers\ldots\ let the magic begin.
 
 \vspace{2.2em}
 \begin{flushright}
 Xinan Wu\\[0.55em]
 Los Angeles, California\\
-\textit{November 2026}
+\textit{December 2026}
 \end{flushright}

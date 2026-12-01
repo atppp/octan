@@ -35,6 +35,11 @@
 \usepackage{microtype}
 \usepackage[noautomatic]{imakeidx}
 \makeindex[intoc,columns=2,title=Index]
+% Keep footnotes at the page bottom even with \raggedbottom.
+\usepackage[bottom]{footmisc}
+% Do not split a footnote across pages; TeX will break earlier so the
+% calling line and its footnote move together to the next page if needed.
+\interfootnotelinepenalty=10000
 \usepackage[hidelinks,hyperfootnotes=false,pdfpagemode=UseNone,bookmarks=false,
   pdftitle={Octan: an intro to an octal world},
   pdfauthor={Xinan Wu, Olivia Wu}]{hyperref}
@@ -131,16 +136,18 @@
     {\octanchapterbadge{\thechapter}}
     {1.4em}
     {\LARGE\bfseries}
-    [% Body page after the opener: ~1/5 type-page sink (vspace* survives top-of-page).
-     % Same-page chapter heads often drop ~1/4–1/3; after a display leaf, ~1/5–1/4 is typical.
-     \vfill\thispagestyle{empty}\clearpage\vspace*{0.20\textheight}]
+    [% Opener (recto) → blank verso → body on the next recto, with a ~1/5 type-page sink.
+     \vfill\thispagestyle{empty}\clearpage
+     \thispagestyle{empty}\null\clearpage
+     \vspace*{0.20\textheight}]
   \titlespacing*{\chapter}{0pt}{0pt}{0pt}
+  % Front/back matter titles: quieter than numbered chapter openers.
   \titleformat{name=\chapter,numberless}[display]
     {\normalfont\filcenter}
     {}
     {0pt}
-    {\Huge\bfseries}
-  \titlespacing*{name=\chapter,numberless}{0pt}{40pt}{30pt}
+    {\Large\bfseries}
+  \titlespacing*{name=\chapter,numberless}{0pt}{24pt}{18pt}
   % Compact italic TOC entries (trade only) so Contents fits on one page.
   % Side margins keep titles and page numbers closer.
   \renewcommand*\l@chapter[2]{%
@@ -229,6 +236,9 @@
 }
 
 \begin{document}
+% Prefer empty space at the page bottom over stretched gaps between
+% paragraphs when a display (e.g.\ a sieve step) moves to the next page.
+\raggedbottom
 
 \frontmatter
 \ifoctantrade
@@ -277,27 +287,9 @@ the same name to different things.
 \end{center}
 \clearpage
 
+\tableofcontents
+
 \input{chap-preface}
-
-\chapter{Acknowledgments}
-\label{ch:ack}
-
-We thank AI agents for generating the boring stuff in this book. The interesting mistakes are our own.
-
-\ifoctantrade
-  \begingroup
-  % Lighter Contents heading only; other unnumbered chapters keep the usual style.
-  \titleformat{name=\chapter,numberless}[display]
-    {\normalfont\filcenter}
-    {}
-    {0pt}
-    {\Large\itshape}
-  \titlespacing*{name=\chapter,numberless}{0pt}{24pt}{18pt}
-  \tableofcontents
-  \endgroup
-\else
-  \tableofcontents
-\fi
 
 \ifoctantrade
   % Second half-title: formal pause before the main text.
@@ -345,6 +337,8 @@ We thank AI agents for generating the boring stuff in this book. The interesting
 
 Xinan Wu earned a Ph.D.\ in Physics and enjoys teaching math to his daughter far more than is reasonable. He remains mildly convinced that eight fingers would have fixed early arithmetic, and permanently unconvinced that anyone needed a ninth or tenth digit.
 
-Olivia Wu is studying prealgebra and early algebra, and is fascinated by the base-8 world. She still catches herself writing ``ten'' when she means eight, and she has strong opinions about whether $91$ or $31$ is the more annoying composite.
+Olivia Wu is studying prealgebra and early algebra, and is fascinated by the base-8 world. She still catches herself writing ``ten'' when she means eight, and she has strong opinions about whether $91$ or $67$ is the more annoying composite.
+
+We thank AI agents for generating the boring stuff in this book. The interesting mistakes are our own.
 
 \end{document}

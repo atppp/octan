@@ -8,24 +8,36 @@
     \node[circle,draw,inner sep=0.5pt,minimum size=1.28em,line width=0.45pt] (n) {$#1$};%
   }%
 }
-\newcommand{\sieve}[1]{%
-  \begin{center}
+% Hundreds-table body only.
+\newcommand{\sievetab}[1]{%
   \setlength{\tabcolsep}{0.38em}%
   \renewcommand{\arraystretch}{1.55}%
   \begin{tabular}{|c|c|c|c|c|c|c|c|}
   \hline
   #1
-  \end{tabular}
-  \end{center}
+  \end{tabular}%
+}
+% Step caption on the left (top-aligned); table flush right.
+\newcommand{\sievestep}[2]{%
+  \par\medskip\noindent
+  \sbox0{\sievetab{#2}}%
+  \begin{tabular}[t]{@{}
+      p{\dimexpr\textwidth-\wd0-1.1em\relax}
+      @{\hspace{1.1em}}
+      c@{}}
+    #1 & \raisebox{\dimexpr\ht\strutbox-\height\relax}{\usebox0}
+  \end{tabular}%
+  \par\medskip
 }
 
 \octanfirst{A prime\NoCaseChange{\index{prime}} is a number greater than \NoCaseChange{$1$} that cannot be written as a product of two smaller numbers. \NoCaseChange{$2$}, \NoCaseChange{$3$}, \NoCaseChange{$5$}, and \NoCaseChange{$7$} are prime. \NoCaseChange{$4$} is \NoCaseChange{$2 \times 2$}, and \NoCaseChange{$6$} is \NoCaseChange{$2 \times 3$}, so neither is prime. It turns out that primes are considered the ``atoms'' of numbers, and they are ultimately the smallest unit we use to split large numbers into even parts.}
 
 \section{Primes below $100$}
 
-To find the primes below $100$, we can start with the hundreds table and cross out all the multiples. This method is called the sieve of Eratosthenes\index{sieve of Eratosthenes}. First, let's cross out $1$ and all the even numbers. The numbers just crossed out are shown in black; earlier strikes are grayed out. At this point, you can circle $2$ as the first prime number.
+To find the primes below $100$, we can start with the hundreds table and cross out all the multiples. This algorithm is called the Sieve of Eratosthenes\index{Sieve of Eratosthenes}, named after the ancient Greek mathematician Eratosthenes.
 
-\sieve{%
+\sievestep{%
+First, let's cross out $1$ and all the even numbers (multiples of $2$). At this point, you can circle $2$ as the first prime number.}{%
 \sn{1} & \sievec{2} & $3$ & \sn{4} & $5$ & \sn{6} & $7$ & \sn{10} \\
 \hline
 $11$ & \sn{12} & $13$ & \sn{14} & $15$ & \sn{16} & $17$ & \sn{20} \\
@@ -44,9 +56,8 @@ $71$ & \sn{72} & $73$ & \sn{74} & $75$ & \sn{76} & $77$ & \sn{100} \\
 \hline
 }
 
-Now cross out the multiples of $3$, and circle $3$. The numbers just crossed out are shown in black again.
-
-\sieve{%
+\sievestep{%
+Now cross out the multiples of $3$, and circle $3$ (earlier strikes are grayed out for clarity).}{%
 \so{1} & \sievec{2} & \sievec{3} & \so{4} & $5$ & \so{6} & $7$ & \so{10} \\
 \hline
 \sn{11} & \so{12} & $13$ & \so{14} & $15$ & \so{16} & \sn{17} & \so{20} \\
@@ -65,9 +76,8 @@ $61$ & \so{62} & \sn{63} & \so{64} & $65$ & \so{66} & $67$ & \so{70} \\
 \hline
 }
 
-We continue the process with multiples of $5$. We skipped $4$ because it is a multiple of $2$, so its multiples completely overlap with the multiples of $2$ already crossed out.
-
-\sieve{%
+\sievestep{%
+We continue the process with multiples of $5$. We skipped $4$ because it is a multiple of $2$, so its multiples completely overlap with the multiples of $2$ already crossed out.}{%
 \so{1} & \sievec{2} & \sievec{3} & \so{4} & \sievec{5} & \so{6} & $7$ & \so{10} \\
 \hline
 \so{11} & \so{12} & $13$ & \so{14} & $15$ & \so{16} & \so{17} & \so{20} \\
@@ -86,9 +96,9 @@ $61$ & \so{62} & \so{63} & \so{64} & $65$ & \so{66} & \sn{67} & \so{70} \\
 \hline
 }
 
-We continue with the multiples of $7$, and it turns out that is all we need to do.\footnote{The next number still standing is $13$, and $13 \times 13 = 171$, which is past $100$. Any number below $100$ that is not prime has a factor of $2$, $3$, $5$, or $7$, so it is already crossed out.} Here is the final board, with every remaining number circled.
-
-\sieve{%
+\sievestep{%
+We continue with the multiples of $7$, and it turns out that is all we need to do.\footnotemark\
+Here is the final board, with every remaining number circled.}{%
 \so{1} & \sievec{2} & \sievec{3} & \so{4} & \sievec{5} & \so{6} & \sievec{7} & \so{10} \\
 \hline
 \so{11} & \so{12} & \sievec{13} & \so{14} & \sievec{15} & \so{16} & \so{17} & \so{20} \\
@@ -106,13 +116,14 @@ We continue with the multiples of $7$, and it turns out that is all we need to d
 \so{71} & \so{72} & \sievec{73} & \so{74} & \sievec{75} & \so{76} & \so{77} & \so{100} \\
 \hline
 }
+\footnotetext{The next number still standing is $13$, and $13 \times 13 = 171$, which is past $100$. Any number below $100$ that is not prime has a factor of $2$, $3$, $5$, or $7$, so it is already crossed out.}
 
 Now we have the primes below $100$:
 \[
 2,\; 3,\; 5,\; 7,\; 13,\; 15,\; 21,\; 23,\; 27,\; 35,\; 37,\; 45,\; 51,\; 53,\; 57,\; 65,\; 73,\; 75.
 \]
 
-We can often tell if a two-digit number is prime or not by whether it is ``strange-looking'' or not. The reason is that we encounter composite\index{composite} numbers (numbers that are not prime) a lot more in exercises, so they look more ``friendly.'' After studying math for a while, you should feel that primes like $75$ are ``strange-looking.''
+We can often tell whether a two-digit number is prime by whether it looks ``strange''. The reason is that we encounter composite\index{composite} numbers (numbers that are not prime) a lot more in exercises, so they look more ``familiar''. After studying math for a while, you should feel that primes like $75$ look strange.
 
 \section{Prime Factorization}
 
