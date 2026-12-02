@@ -30,11 +30,11 @@
   \par\medskip
 }
 
-\octanfirst{A prime\NoCaseChange{\index{prime}} is a number greater than \NoCaseChange{$1$} that cannot be written as a product of two smaller numbers. \NoCaseChange{$2$}, \NoCaseChange{$3$}, \NoCaseChange{$5$}, and \NoCaseChange{$7$} are prime. \NoCaseChange{$4$} is \NoCaseChange{$2 \times 2$}, and \NoCaseChange{$6$} is \NoCaseChange{$2 \times 3$}, so neither is prime. It turns out that primes are considered the ``atoms'' of numbers, and they are ultimately the smallest unit we use to split large numbers into even parts.}
+\octanfirst{A prime\NoCaseChange{\index{prime}} is a number greater than \NoCaseChange{$1$} that cannot be written as a product of two smaller numbers. \NoCaseChange{$2$}, \NoCaseChange{$3$}, \NoCaseChange{$5$}, and \NoCaseChange{$7$} are prime. \NoCaseChange{$4$} is \NoCaseChange{$2 \times 2$}, and \NoCaseChange{$6$} is \NoCaseChange{$2 \times 3$}, so neither is prime. Primes are the ``atoms'' of numbers: the smallest units we use to split large numbers into even parts.}
 
 \section{Primes below $100$}
 
-To find the primes below $100$, we can start with the hundreds table and cross out all the multiples. This algorithm is called the Sieve of Eratosthenes\index{Sieve of Eratosthenes}, named after the ancient Greek mathematician Eratosthenes.
+To find the primes below $100$, start with the hundreds table and cross out multiples. This algorithm is the Sieve of Eratosthenes\index{Sieve of Eratosthenes}, named after the ancient Greek mathematician Eratosthenes.
 
 \sievestep{%
 First, let's cross out $1$ and all the even numbers (multiples of $2$). At this point, you can circle $2$ as the first prime number.}{%
@@ -77,7 +77,7 @@ $61$ & \so{62} & \sn{63} & \so{64} & $65$ & \so{66} & $67$ & \so{70} \\
 }
 
 \sievestep{%
-We continue the process with multiples of $5$. We skipped $4$ because it is a multiple of $2$, so its multiples completely overlap with the multiples of $2$ already crossed out.}{%
+Next come the multiples of $5$. We skipped $4$ because it is a multiple of $2$, so its multiples were already crossed out with the evens.}{%
 \so{1} & \sievec{2} & \sievec{3} & \so{4} & \sievec{5} & \so{6} & $7$ & \so{10} \\
 \hline
 \so{11} & \so{12} & $13$ & \so{14} & $15$ & \so{16} & \so{17} & \so{20} \\
@@ -97,7 +97,7 @@ $61$ & \so{62} & \so{63} & \so{64} & $65$ & \so{66} & \sn{67} & \so{70} \\
 }
 
 \sievestep{%
-We continue with the multiples of $7$, and it turns out that is all we need to do.\footnotemark\
+Continue with the multiples of $7$; that turns out to be all we need.\footnotemark\
 Here is the final board, with every remaining number circled.}{%
 \so{1} & \sievec{2} & \sievec{3} & \so{4} & \sievec{5} & \so{6} & \sievec{7} & \so{10} \\
 \hline
@@ -123,7 +123,7 @@ Now we have the primes below $100$:
 2,\; 3,\; 5,\; 7,\; 13,\; 15,\; 21,\; 23,\; 27,\; 35,\; 37,\; 45,\; 51,\; 53,\; 57,\; 65,\; 73,\; 75.
 \]
 
-We can often tell whether a two-digit number is prime by whether it looks ``strange''. The reason is that we encounter composite\index{composite} numbers (numbers that are not prime) a lot more in exercises, so they look more ``familiar''. After studying math for a while, you should feel that primes like $75$ look strange.
+We can often tell whether a two-digit number is prime by whether it looks ``strange.'' Composite\index{composite} numbers (numbers that are not prime) show up more often in exercises, so they look more ``familiar.'' After studying math for a while, primes like $75$ should start to look strange.
 
 \section{Prime Factorization}
 
@@ -174,9 +174,9 @@ The lcm keeps the larger power, so the lcm is
 2^{2} \times 3^{2} = 44.
 \]
 
-This helps with fraction arithmetic.
+Both help with fraction arithmetic.
 
-In multiplication, the gcd cancels a factor on the top with a factor on the bottom. The gcd of $14$ and $22$ is $6$, so
+In multiplication, the gcd cancels a shared factor from top and bottom. The gcd of $14$ and $22$ is $6$, so
 \[
 \frac{\overset{2}{\cancel{14}}}{5} \times \frac{7}{\underset{3}{\cancel{22}}} = \frac{2}{5} \times \frac{7}{3} = \frac{16}{17}.
 \]
